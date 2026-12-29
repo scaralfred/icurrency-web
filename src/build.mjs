@@ -171,7 +171,7 @@ function portrait(code) { return `<span class="portrait"><img src="/assets/flags
 function numSpan(v) { const s = fmt(v); const cls = s.length > 9 ? "num xlong" : s.length > 6 ? "num long" : "num"; return `<span class="${cls}">${s}</span>`; }
 const ARROW = `<svg class="arrow" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const MICRO = `<p class="micro" aria-hidden="true">Mid-market reference rate · for information only · booths, banks and cards apply their own spread · iCurrency by Katana Tech · icurrency.app</p>`;
-const wm = (code) => `--wm:url(/assets/flags/${code}.png)`;
+const wm = () => "";
 function changeMark(pct, words) {
   if (pct == null || !isFinite(pct)) return "";
   const up = pct >= 0; const cls = up ? "up" : "down";
