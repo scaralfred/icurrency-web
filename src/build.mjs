@@ -114,7 +114,7 @@ function borderSvg() {
 function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 function chartSvg(series, tint) {
   if (!series || series.length < 5) return "";
-  const W = 640, H = 200, px = 8, pt = 14, pb = 28;
+  const W = 640, H = 190, px = 8, pt = 10, pb = 10;
   const vals = series.map((p) => p[1]);
   const min = Math.min(...vals), max = Math.max(...vals);
   const span = max - min || max * 0.02 || 1;
@@ -127,8 +127,6 @@ function chartSvg(series, tint) {
   <line x1="${px}" y1="${(H - pb).toFixed(1)}" x2="${W - px}" y2="${(H - pb).toFixed(1)}" class="axis"/>
   <path d="${d}" class="line"/>
   <circle cx="${x(series.length - 1).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="4.5" class="dot"/>
-  <text x="${px}" y="${H - 8}" class="lab">${dateShort(first[0])}</text>
-  <text x="${W - px}" y="${H - 8}" class="lab" text-anchor="end">${dateShort(last[0])}</text>
 </svg>`;
 }
 
@@ -170,6 +168,10 @@ function appPanel(campaign, line) {
 </aside>`;
 }
 function portrait(code) { return `<span class="portrait"><img src="/assets/flags/${code}.png" width="56" height="56" alt=""></span>`; }
+function numSpan(v) { const s = fmt(v); const cls = s.length > 9 ? "num xlong" : s.length > 6 ? "num long" : "num"; return `<span class="${cls}">${s}</span>`; }
+const ARROW = `<svg class="arrow" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 12h16M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const MICRO = `<p class="micro" aria-hidden="true">Mid-market reference rate · for information only · booths, banks and cards apply their own spread · iCurrency by Katana Tech · icurrency.app</p>`;
+const wm = (code) => `--wm:url(/assets/flags/${code}.png)`;
 function changeMark(pct, words) {
   if (pct == null || !isFinite(pct)) return "";
   const up = pct >= 0; const cls = up ? "up" : "down";
@@ -193,7 +195,7 @@ function pairPage(ctx, base, target) {
   const amts = amountsFor(rate), ramts = amountsReverse(rate);
   const rows = amts.map((a) => `<tr><td>${fmtInt(a)} ${base}</td><td>${fmt(a * rate)} ${target}</td></tr>`).join("");
   const rowsR = ramts.map((a) => `<tr><td>${fmtInt(a)} ${target}</td><td>${fmt(a * inverse)} ${base}</td></tr>`).join("");
-  const related = ctx.related.map((c) => `<a href="/convert/${lc(base)}-${lc(c)}/"><img src="/assets/flags/${c}.png" width="22" height="22" alt=""><b>${base} → ${c}</b><span>${esc(nameOf(c))}</span></a>`).join("");
+  const related = ctx.related.map((r) => `<a href="/convert/${lc(base)}-${lc(r.code)}/"><img src="/assets/flags/${r.code}.png" width="26" height="26" alt=""><b>${base} → ${r.code}</b><span>${esc(nameOf(r.code))}</span><i>${fmt(r.rate)}</i></a>`).join("");
   const tips = (dest ? dest.tips : [
     `Pay in ${tName.toLowerCase()} when a card terminal offers to charge you in ${bName.toLowerCase()}: the conversion offered at the terminal is a markup of several percent.`,
     `Exchange booths in city centres are usually cheaper than airport counters and hotel desks; compare two before changing a large amount.`,
@@ -211,25 +213,26 @@ function pairPage(ctx, base, target) {
   const chart = chartSvg(series, ctx.tint);
   const lo = series ? Math.min(...series.map((p) => p[1])) : null, hi = series ? Math.max(...series.map((p) => p[1])) : null;
   return `${head({ title, desc, canonical: url, jsonld })}
-<body class="pair" style="--tint:${ctx.tint};--tint2:${ctx.tint2}">
+<body class="pair" style="--tint:${ctx.tint};--tint2:${ctx.tint2};${wm(base)}">
 ${bar()}
 <main class="sheet">
 <article class="note recto">
   <div class="masthead"><div class="who">${portrait(base)}<span class="cap">${esc(bName)}</span></div><h1>${esc(bName)} to ${esc(tName)}</h1><div class="who right"><span class="cap">${esc(tName)}</span>${portrait(target)}</div></div>
   <div class="denom">
     <div class="unit">1 ${base}<span class="eq">=</span></div>
-    <div class="big"><span class="num">${fmt(rate)}</span><span class="code">${target}</span></div>
+    <div class="big">${numSpan(rate)}<span class="code">${target}</span></div>
     <div class="inv">1 ${target} = ${fmt(inverse)} ${base} ${changeMark(pct30, "over 30 days")}</div>
   </div>
   <form class="panel" onsubmit="return false">
     <label><span class="cap">${esc(bName)} · ${base}</span><input id="amt" type="text" inputmode="decimal" value="100" autocomplete="off" aria-label="Amount in ${base}"></label>
-    <span class="arrow" aria-hidden="true">→</span>
+    ${ARROW}
     <label><span class="cap">${esc(tName)} · ${target}</span><output id="res" for="amt">${fmt(100 * rate)}</output></label>
   </form>
   <p class="serial"><span>No. ${base}-${target}</span><span>Printed ${esc(new Date(updatedIso).toUTCString().replace(/:\d\d GMT$/, " UTC"))}</span></p>
-  ${chart ? `<section class="hist"><h2>Last 90 days</h2>${chart}<p class="legend">Low ${fmt(lo)} · High ${fmt(hi)} · Today ${fmt(rate)}</p></section>` : ""}
+  ${chart ? `<section class="hist"><h2>Last 90 days</h2>${chart}<div class="dates"><span>${dateShort(series[0][0])}</span><span>${dateShort(series[series.length - 1][0])}</span></div><p class="legend">Low ${fmt(lo)} · High ${fmt(hi)} · Today ${fmt(rate)}</p></section>` : ""}
   <section class="tables"><div><h2>${esc(bName)} to ${esc(tName)}</h2><table>${rows}</table></div><div><h2>${esc(tName)} to ${esc(bName)}</h2><table>${rowsR}</table></div></section>
   ${appPanel(slug, `Going to ${esc(country)}? Take this rate with you.`)}
+  ${MICRO}
 </article>
 <article class="note verso">
   <h2 class="versohead">Changing ${esc(bName.toLowerCase())} in ${esc(country)}</h2>
@@ -259,15 +262,16 @@ function currencyPage(ctx, code) {
   const chart = chartSvg(ctx.seriesUsd, ctx.tint);
   const jsonld = [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "iCurrency", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: name }] }];
   return `${head({ title, desc, canonical: url, jsonld })}
-<body class="currency" style="--tint:${ctx.tint};--tint2:${ctx.tint}">
+<body class="currency" style="--tint:${ctx.tint};--tint2:${ctx.tint};${wm(code)}">
 ${bar()}
 <main class="sheet">
 <article class="note recto">
   <div class="masthead"><div class="who">${portrait(code)}<span class="cap">${code}</span></div><h1>${esc(name)}</h1><div class="who right"><span class="cap">${esc(sym(code))}</span></div></div>
-  <div class="denom"><div class="unit">1 ${code}<span class="eq">=</span></div><div class="big"><span class="num">${fmt(ctx.usd)}</span><span class="code">USD</span></div><div class="inv">1 USD = ${fmt(1 / ctx.usd)} ${code} ${changeMark(ctx.pct30, "over 30 days")}</div></div>
+  <div class="denom"><div class="unit">1 ${code}<span class="eq">=</span></div><div class="big">${numSpan(ctx.usd)}<span class="code">USD</span></div><div class="inv">1 USD = ${fmt(1 / ctx.usd)} ${code} ${changeMark(ctx.pct30, "over 30 days")}</div></div>
   ${chart ? `<section class="hist"><h2>${code} per US dollar, last 90 days</h2>${chart}</section>` : ""}
   <section class="tables one"><div><h2>1 ${code} in other currencies</h2><table class="wide"><thead><tr><th>Currency</th><th>1 ${code} buys</th><th>1 unit in ${code}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
   ${appPanel(`currency-${lc(code)}`, dest ? `Going to ${esc(dest.country)}? Take the ${code} rate with you.` : `Take the ${code} rate with you.`)}
+  ${MICRO}
 </article>
 ${dest ? `<article class="note verso"><h2 class="versohead">Cash and cards in ${esc(dest.country)}</h2><ul class="tips">${dest.tips.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></article>` : ""}
 </main>
@@ -285,21 +289,22 @@ function homePage(ctx) {
   const notes = popular.map(([b, t]) => { const r = ctx.pairRate(b, t); return `<a class="mini" href="/convert/${lc(b)}-${lc(t)}/" style="--tint:${tintFor(b)}"><span class="flags"><img src="/assets/flags/${b}.png" width="26" height="26" alt=""><img src="/assets/flags/${t}.png" width="26" height="26" alt=""></span><b>${b} → ${t}</b><span class="r">${fmt(r)}</span><span class="n">${esc(nameOf(b))} to ${esc(nameOf(t))}</span></a>`; }).join("");
   const travel = Object.entries(DESTINATIONS).slice(0, 12).map(([c, d]) => `<a href="/currency/${lc(c)}/"><img src="/assets/flags/${c}.png" width="22" height="22" alt="">${esc(d.country)}</a>`).join("");
   return `${head({ title, desc, canonical: url })}
-<body class="home" style="--tint:#e07a2f;--tint2:#3f7a4e">
+<body class="home" style="--tint:#e07a2f;--tint2:#3f7a4e;${wm("EUR")}">
 ${bar()}
 <main class="sheet">
 <article class="note recto hero">
   <div class="masthead"><div class="who">${portrait("EUR")}<span class="cap">Euro</span></div><h1>Today's rates, printed fresh</h1><div class="who right"><span class="cap">US Dollar</span>${portrait("USD")}</div></div>
-  <div class="denom"><div class="unit">1 EUR<span class="eq">=</span></div><div class="big"><span class="num">${fmt(ctx.pairRate("EUR","USD"))}</span><span class="code">USD</span></div><div class="inv">Mid-market, ${esc(upd)} · 170 currencies · the same feed as the app</div></div>
+  <div class="denom"><div class="unit">1 EUR<span class="eq">=</span></div><div class="big">${numSpan(ctx.pairRate("EUR","USD"))}<span class="code">USD</span></div><div class="inv">Mid-market, ${esc(upd)} · 170 currencies · the same feed as the app</div></div>
   <form class="panel" action="/convert/" onsubmit="return go(event)">
     <label><span class="cap">From</span><select id="from" aria-label="From currency">${ctx.fiat.map((c) => `<option value="${c}"${c === "EUR" ? " selected" : ""}>${c} · ${esc(nameOf(c))}</option>`).join("")}</select></label>
-    <span class="arrow" aria-hidden="true">→</span>
+    ${ARROW}
     <label><span class="cap">To</span><select id="to" aria-label="To currency">${ctx.fiat.map((c) => `<option value="${c}"${c === "USD" ? " selected" : ""}>${c} · ${esc(nameOf(c))}</option>`).join("")}</select></label>
     <button class="go" type="submit">Open rate</button>
   </form>
   <p class="serial"><span>No. 000001</span><span>Printed ${esc(new Date(ctx.updatedIso).toUTCString().replace(/:\d\d GMT$/, " UTC"))}</span></p>
   <section class="popular"><h2>Popular today</h2><div class="minis">${notes}</div></section>
   ${appPanel("home", "The rates in your pocket, even offline.")}
+  ${MICRO}
 </article>
 <article class="note verso">
   <h2 class="versohead">Travel money, country by country</h2>
@@ -352,10 +357,10 @@ a{color:inherit}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;letter-spacing:
 .sheet{max-width:780px;margin:0 auto;padding:8px clamp(10px,3vw,28px) 40px;display:grid;gap:22px}
 .note{position:relative;background:linear-gradient(var(--ink-45),var(--ink-45)) 0 3px/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 3px 0/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 100% 3px/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) calc(100% - 3px) 0/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 0 calc(100% - 3px)/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 3px 100%/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 100% calc(100% - 3px)/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) calc(100% - 3px) 100%/1px 16px no-repeat,var(--paper);border-radius:4px;padding:clamp(22px,4vw,40px) clamp(18px,4vw,44px);box-shadow:0 30px 50px -28px rgba(0,0,0,.75),0 6px 14px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55);isolation:isolate}
 .note::before{content:"";position:absolute;inset:9px;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;pointer-events:none;border-radius:2px}
-.note::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--tint);opacity:.28;
- -webkit-mask:url(/assets/rosette.svg) -46px -46px/170px 170px no-repeat,url(/assets/rosette.svg) calc(100% + 46px) -46px/170px 170px no-repeat,url(/assets/rosette.svg) -46px calc(100% + 46px)/170px 170px no-repeat,url(/assets/rosette.svg) calc(100% + 46px) calc(100% + 46px)/170px 170px no-repeat,url(/assets/border.svg) 50% 14px/120px 12px repeat-x,url(/assets/border.svg) 50% calc(100% - 14px)/120px 12px repeat-x;
- mask:url(/assets/rosette.svg) -46px -46px/170px 170px no-repeat,url(/assets/rosette.svg) calc(100% + 46px) -46px/170px 170px no-repeat,url(/assets/rosette.svg) -46px calc(100% + 46px)/170px 170px no-repeat,url(/assets/rosette.svg) calc(100% + 46px) calc(100% + 46px)/170px 170px no-repeat,url(/assets/border.svg) 50% 14px/120px 12px repeat-x,url(/assets/border.svg) 50% calc(100% - 14px)/120px 12px repeat-x}
-.verso{background:var(--paper2)}.verso::after{opacity:.18}
+.note::after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ink);opacity:.14;
+ -webkit-mask:url(/assets/rosette.svg) -40px -40px/180px 180px no-repeat,url(/assets/rosette.svg) calc(100% + 40px) -40px/180px 180px no-repeat,url(/assets/rosette.svg) -40px calc(100% + 40px)/180px 180px no-repeat,url(/assets/rosette.svg) calc(100% + 40px) calc(100% + 40px)/180px 180px no-repeat,url(/assets/border.svg) 50% 13px/180px 18px repeat-x,url(/assets/border.svg) 50% calc(100% - 13px)/180px 18px repeat-x;
+ mask:url(/assets/rosette.svg) -40px -40px/180px 180px no-repeat,url(/assets/rosette.svg) calc(100% + 40px) -40px/180px 180px no-repeat,url(/assets/rosette.svg) -40px calc(100% + 40px)/180px 180px no-repeat,url(/assets/rosette.svg) calc(100% + 40px) calc(100% + 40px)/180px 180px no-repeat,url(/assets/border.svg) 50% 13px/180px 18px repeat-x,url(/assets/border.svg) 50% calc(100% - 13px)/180px 18px repeat-x}
+.verso{background:var(--paper2)}.verso::after{opacity:.09}
 .note>*{position:relative;z-index:1}
 .masthead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}
 .masthead h1{text-align:center;font-size:clamp(20px,3.6vw,30px);font-weight:800;text-wrap:balance}
@@ -364,9 +369,12 @@ a{color:inherit}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;letter-spacing:
 .denom{text-align:center;margin:8px 0 22px}
 .unit{font-family:Gabarito;font-weight:700;font-size:clamp(18px,3vw,22px);color:var(--ink-70)}.unit .eq{margin-left:10px;color:var(--amber)}
 .big{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
-.num{font-family:Gabarito;font-weight:800;font-size:clamp(3.4rem,12vw,6rem);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(0,0,0,.08);animation:print .7s cubic-bezier(.19,1,.22,1) both}
+.num{font-family:Gabarito;font-weight:800;font-size:clamp(5rem,15vw,6rem);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;color:var(--ink);animation:print .7s cubic-bezier(.19,1,.22,1) both}
+.num.long{font-size:clamp(3rem,10.5vw,4.6rem)}.num.xlong{font-size:clamp(2.2rem,8vw,3.6rem)}
 .code{font-family:Gabarito;font-weight:800;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--ink-70)}
-@keyframes print{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes print{from{transform:translateY(8px)}to{transform:none}}
+.denom{position:relative}.denom::before{content:"";position:absolute;inset:-14px 0;background:var(--wm) center/220px no-repeat;opacity:.05;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;pointer-events:none}
+.micro{font-size:9.5px;letter-spacing:.2em;font-variant-caps:all-small-caps;color:var(--ink-45);text-align:center;margin:26px 0 -10px;white-space:nowrap;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.num{animation:none}}
 .inv{margin-top:8px;color:var(--ink-70);font-variant-numeric:tabular-nums}
 .mark{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-weight:600;color:var(--ink)}.mark svg{fill:currentColor}
@@ -378,8 +386,12 @@ a{color:inherit}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;letter-spacing:
 .panel .go{grid-column:1/-1;justify-self:center;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:11px 20px;font:600 16px Figtree;cursor:pointer}
 .serial{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 0;font-family:Gabarito;font-weight:700;font-size:13px;letter-spacing:.1em;font-variant-caps:all-small-caps;color:var(--ink-70);font-variant-numeric:tabular-nums}
 h2{font-size:clamp(18px,2.6vw,21px);margin:30px 0 10px;font-weight:800}
-.hist .chart{width:100%;height:auto;display:block}.chart .line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}.chart .axis{stroke:var(--line)}.chart .dot{fill:var(--amber);stroke:var(--paper);stroke-width:2}.chart .lab{font:600 12px Figtree;fill:var(--ink-70)}
+.hist .chart{width:100%;height:auto;display:block}.chart .line{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}.chart .axis{stroke:var(--line);vector-effect:non-scaling-stroke}.chart .dot{fill:var(--amber);stroke:var(--paper);stroke-width:2}
+.dates{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--ink-70);margin-top:4px}
 .legend{margin:6px 0 0;color:var(--ink-70);font-size:14px;font-variant-numeric:tabular-nums}
+.panel .arrow{color:var(--amber);align-self:center;margin-bottom:6px}
+.panel select{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(max-width:600px){table.wide th:nth-child(3),table.wide td:nth-child(3){display:none}.grid.two,.minis,.grid.list{grid-template-columns:1fr}}
 .tables{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.tables.one{grid-template-columns:1fr}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px 0;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right;font-weight:600}
 table.wide td:nth-child(2){text-align:right}table.wide th{font-variant-caps:all-small-caps;letter-spacing:.1em;font-weight:600;color:var(--ink-70)}
@@ -389,15 +401,16 @@ td a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-we
 .badges{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.badges img{height:44px;width:auto;display:block}
 .versohead{margin-top:0}.tips{padding-left:20px;margin:0}.tips li{margin:8px 0}.also{margin:16px 0 0;color:var(--ink-70)}
 .faq details{border-bottom:1px solid var(--line);padding:10px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin:8px 0 0;color:var(--ink-70)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.grid a{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;text-decoration:none;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.35)}
-.grid a img{grid-row:span 2;border-radius:50%}.grid a b{font-family:Gabarito;font-weight:700}.grid a span{font-size:13px;color:var(--ink-70);line-height:1.25}.grid a:hover{background:rgba(255,255,255,.7)}
-.grid.list a{grid-template-columns:auto 1fr}.more{margin:14px 0 0;color:var(--ink-70)}
+.grid{display:grid;grid-template-columns:1fr}.grid a{display:grid;grid-template-columns:26px minmax(92px,auto) 1fr auto;gap:12px;align-items:center;text-decoration:none;padding:9px 0;border-bottom:1px solid var(--line)}
+.grid a img{border-radius:50%;width:26px;height:26px}.grid a b{font-family:Gabarito;font-weight:700;white-space:nowrap}.grid a span{font-size:14px;color:var(--ink-70);line-height:1.25}.grid a i{font-style:normal;font-family:Gabarito;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.grid a:hover b{text-decoration:underline;text-underline-offset:3px}
+.grid.two{grid-template-columns:1fr 1fr;column-gap:28px}.grid.list a{grid-template-columns:26px 64px 1fr}.grid.list{grid-template-columns:1fr 1fr;column-gap:28px}.more{margin:14px 0 0;color:var(--ink-70)}
 .lead{font-size:19px;color:var(--ink-70);max-width:60ch}
-.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.mini{display:grid;gap:4px;padding:12px;border-radius:6px;text-decoration:none;background:color-mix(in oklab,var(--tint) 14%,#fbf7ef);border:1px solid var(--line);position:relative}
-.mini .flags{display:flex}.mini .flags img{border-radius:50%;box-shadow:0 0 0 2px var(--paper)}.mini .flags img+img{margin-left:-8px}
-.mini b{font-family:Gabarito;font-weight:800}.mini .r{font-family:Gabarito;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}.mini .n{font-size:12px;color:var(--ink-70)}
+.minis{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.mini{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.mini .flags{display:flex;grid-row:span 2}.mini .flags img{border-radius:50%;width:26px;height:26px;box-shadow:0 0 0 2px var(--paper)}.mini .flags img+img{margin-left:-8px}
+.mini b{font-family:Gabarito;font-weight:700;white-space:nowrap}.mini .r{font-family:Gabarito;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums;grid-row:span 2;text-align:right}.mini .n{font-size:13px;color:var(--ink-70);line-height:1.2}
 .foot{max-width:780px;margin:0 auto;padding:10px clamp(16px,4vw,40px) 40px;color:#aeb6c0;font-size:14px}.foot a{color:#dfe4ea}
+@media(max-width:600px){.minis,.grid.two,.grid.list{grid-template-columns:1fr}.mini{grid-template-columns:44px minmax(0,1fr) auto}}
 @media(max-width:600px){.tables{grid-template-columns:1fr}.panel{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.masthead{gap:8px}.who .cap{display:none}.portrait{width:50px;height:50px}.portrait img{width:42px;height:42px}.appbox{grid-template-columns:1fr}.appicon{width:56px;height:56px}.bar nav a:not(.get){display:none}}
 `;
 
@@ -448,7 +461,7 @@ async function main() {
   for (const [b, t] of pairs) {
     const rate = pairRate(b, t);
     if (!isFinite(rate) || rate <= 0) continue;
-    const related = fiatN.filter((c) => c !== b && c !== t).slice(0, 12);
+    const related = fiatN.filter((c) => c !== b && c !== t).slice(0, 12).map((c) => ({ code: c, rate: pairRate(b, c) }));
     const ctx = { rate, inverse: 1 / rate, series: cryptoMap.has(b) || cryptoMap.has(t) ? null : seriesFor(b, t), updatedIso, tint: tintFor(b), tint2: tintFor(t), related };
     write(`convert/${lc(b)}-${lc(t)}/index.html`, pairPage(ctx, b, t));
     add(`/convert/${lc(b)}-${lc(t)}/`); count++;

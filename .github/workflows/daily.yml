@@ -1,0 +1,30 @@
+name: Rebuild and deploy icurrency.app
+
+on:
+  schedule:
+    - cron: "40 6,18 * * *"   # due volte al giorno (UTC): tassi freschi nelle pagine statiche
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build pages from the live feed
+        run: node src/build.mjs
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_ICURRENCY }}
+          projectId: icurrency-2166f
+          target: icurrency-app
+          channelId: live
