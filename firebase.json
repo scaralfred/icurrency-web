@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "site": "icurrency-app",
+    "public": "public",
+    "cleanUrls": true,
+    "trailingSlash": true,
+    "ignore": ["**/.*", "**/node_modules/**"],
+    "headers": [
+      { "source": "**/*.@(png|svg|ttf|woff2)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }] },
+      { "source": "**/*.css", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
+      { "source": "**/*.html", "headers": [{ "key": "Cache-Control", "value": "public, max-age=900" }] },
+      { "source": "**", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }, { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }] }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+public/
+data/
+.impeccable/review/
+.impeccable/mocks/
+node_modules/
+.DS_Store
