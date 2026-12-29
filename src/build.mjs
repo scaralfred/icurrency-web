@@ -373,7 +373,7 @@ a{color:inherit}h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;letter-spacing:
 .num.long{font-size:clamp(3rem,10.5vw,4.6rem)}.num.xlong{font-size:clamp(2.2rem,8vw,3.6rem)}
 .code{font-family:Gabarito;font-weight:800;font-size:clamp(1.1rem,3vw,1.5rem);color:var(--ink-70)}
 @keyframes print{from{transform:translateY(8px)}to{transform:none}}
-.denom{position:relative}.denom::before{content:"";position:absolute;inset:-14px 0;background:var(--wm) center/220px no-repeat;opacity:.05;filter:grayscale(1) contrast(1.4);mix-blend-mode:multiply;pointer-events:none}
+.denom{position:relative}
 .micro{font-size:9.5px;letter-spacing:.2em;font-variant-caps:all-small-caps;color:var(--ink-45);text-align:center;margin:26px 0 -10px;white-space:nowrap;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.num{animation:none}}
 .inv{margin-top:8px;color:var(--ink-70);font-variant-numeric:tabular-nums}
