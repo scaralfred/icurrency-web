@@ -4,3 +4,4 @@ data/
 .impeccable/mocks/
 node_modules/
 .DS_Store
+.firebase/
