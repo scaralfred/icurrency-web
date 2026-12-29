@@ -155,7 +155,7 @@ ${jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j)}</sc
 </head>`;
 }
 function bar() {
-  return `<header class="bar"><a class="wordmark" href="/"><img src="/assets/icon-64.png" width="28" height="28" alt=""><span>iCurrency</span></a><nav><a href="/">Rates</a><a href="/currencies/">Currencies</a><a href="/travel/">Travel money</a><a class="get" href="${PLAY("nav")}">Get the app</a></nav></header>`;
+  return `<header class="bar"><a class="wordmark" href="/"><img src="/assets/icon-64.png" width="28" height="28" alt=""><span>iCurrency</span></a><nav><a href="/">Rates</a><a href="/currencies/">Currencies</a><a href="/travel/">Travel money</a><a class="get" id="getapp" href="/get/">Get the app</a></nav></header><script>(function(){var u=navigator.userAgent,a=document.getElementById("getapp");if(/android/i.test(u))a.href="${PLAY("nav")}";else if(/iPhone|iPad|iPod/.test(u))a.href="${APPSTORE("nav")}"})()</script>`;
 }
 function footer() {
   return `<footer class="foot"><p>Mid-market reference rates from the same feed as the iCurrency app, refreshed through the day. For information only: booths, banks and cards apply their own spread.</p><p>© Katana Tech · <a href="https://katanatechteam.com/privacy_policies/mobile_apps/icurrency-android">Privacy</a> · <a href="https://katanatechteam.com/">Katana Tech</a></p></footer>`;
@@ -164,7 +164,7 @@ function appPanel(campaign, line) {
   return `<aside class="appbox">
   <img class="appicon" src="/assets/icon-256.png" width="72" height="72" alt="iCurrency app icon">
   <div><h2>${esc(line)}</h2><p>iCurrency keeps these rates offline, photographs the exchange booth board and grades every line against the live rate. Free, 35 languages, 500,000+ downloads on Android.</p>
-  <div class="badges"><a href="${PLAY(campaign)}" rel="noopener"><img src="/assets/badges/google-play.png" alt="Get it on Google Play" height="44"></a><a href="${APPSTORE(campaign)}" rel="noopener"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" height="44"></a></div></div>
+  <div class="badges"><a href="${PLAY(campaign)}" rel="noopener"><img src="/assets/badges/google-play.png?v=2" alt="Get it on Google Play" width="148" height="44"></a><a href="${APPSTORE(campaign)}" rel="noopener"><img src="/assets/badges/app-store.svg" alt="Download on the App Store" width="132" height="44"></a></div></div>
 </aside>`;
 }
 function portrait(code) { return `<span class="portrait"><img src="/assets/flags/${code}.png" width="56" height="56" alt=""></span>`; }
@@ -280,6 +280,16 @@ ${footer()}
 }
 
 // ───────────────────────── home, indici, extra ─────────────────────────
+function getPage() {
+  return `${head({ title: "Get iCurrency for iPhone and Android", desc: "Download the free iCurrency app from the App Store or Google Play.", canonical: `${SITE}/get/` })}
+<body>
+${bar()}
+<main class="sheet"><article class="note recto"><h1>Get iCurrency</h1><p class="lead">Free for iPhone and Android.</p>
+  ${appPanel("get", "Choose your store.")}
+</article></main>
+${footer()}
+</body></html>`;
+}
 function homePage(ctx) {
   const url = `${SITE}/`;
   const upd = dateLong(ctx.updatedIso);
@@ -293,7 +303,7 @@ function homePage(ctx) {
 ${bar()}
 <main class="sheet">
 <article class="note recto hero">
-  <div class="masthead"><div class="who">${portrait("EUR")}<span class="cap">Euro</span></div><h1>Today's rates, printed fresh</h1><div class="who right"><span class="cap">US Dollar</span>${portrait("USD")}</div></div>
+  <div class="masthead"><div class="who">${portrait("EUR")}<span class="cap">Euro</span></div><h1>Today's exchange rates</h1><div class="who right"><span class="cap">US Dollar</span>${portrait("USD")}</div></div>
   <div class="denom"><div class="unit">1 EUR<span class="eq">=</span></div><div class="big">${numSpan(ctx.pairRate("EUR","USD"))}<span class="code">USD</span></div><div class="inv">Mid-market, ${esc(upd)} · 170 currencies · the same feed as the app</div></div>
   <form class="panel" action="/convert/" onsubmit="return go(event)">
     <label><span class="cap">From</span><select id="from" aria-label="From currency">${ctx.fiat.map((c) => `<option value="${c}"${c === "EUR" ? " selected" : ""}>${c} · ${esc(nameOf(c))}</option>`).join("")}</select></label>
@@ -473,6 +483,7 @@ async function main() {
     write(`currency/${lc(c)}/index.html`, currencyPage({ rows, usd: pairRate(c, "USD"), seriesUsd: sUsd, pct30, updatedIso, tint: tintFor(c) }, c));
     add(`/currency/${lc(c)}/`); count++;
   }
+  write("get/index.html", getPage());
   write("index.html", homePage({ updatedIso, pairRate, fiat: fiatN }));
   write("currencies/index.html", currenciesIndex({ fiat: fiatN, crypto }));
   write("travel/index.html", travelIndex({}));
