@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T16:00:00Z",
+  "title": "Design System: iCurrency web",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#1a2230", "tonalRamp": ["#0b0f16", "#1a2230", "#2b3547", "#3f4a5e", "#5a6578", "#7f8899", "#a9b0bd", "#d9dce3"] },
+      "ink-70": { "role": "neutral", "displayName": "Ink 70", "canonical": "rgba(26,34,48,.72)", "tonalRamp": ["#1a2230", "#2b3547", "#3f4a5e", "#5a6578", "#7f8899", "#a9b0bd", "#c9ced7", "#e8eaee"] },
+      "ink-45": { "role": "neutral", "displayName": "Ink 45", "canonical": "rgba(26,34,48,.45)", "tonalRamp": ["#1a2230", "#3f4a5e", "#5a6578", "#7f8899", "#a9b0bd", "#c9ced7", "#dfe2e8", "#f0f1f4"] },
+      "ink-20": { "role": "neutral", "displayName": "Ink 20", "canonical": "rgba(26,34,48,.2)", "tonalRamp": ["#1a2230", "#5a6578", "#7f8899", "#a9b0bd", "#c9ced7", "#dfe2e8", "#eceef2", "#f6f7f9"] },
+      "counter": { "role": "primary", "displayName": "Counter Navy", "canonical": "#1d2731", "tonalRamp": ["#0d1319", "#1d2731", "#2e3a47", "#42505f", "#5c6b7b", "#808e9d", "#a9b4c0", "#d9dfe5"] },
+      "counter-text": { "role": "neutral", "displayName": "Counter Cream", "canonical": "#f3f0e9", "tonalRamp": ["#2a2822", "#4d4a40", "#706c5f", "#948f80", "#b7b2a3", "#d5d1c5", "#e8e5dc", "#f3f0e9"] },
+      "counter-nav": { "role": "neutral", "displayName": "Counter Nav", "canonical": "#cfd6df", "tonalRamp": ["#232a33", "#3f4954", "#5c6875", "#7a8795", "#9aa6b3", "#b7c0ca", "#cfd6df", "#e9edf1"] },
+      "counter-foot": { "role": "neutral", "displayName": "Counter Foot", "canonical": "#aeb6c0", "tonalRamp": ["#1f252c", "#394149", "#555e68", "#737d88", "#919ca7", "#aeb6c0", "#cbd1d8", "#e8ebee"] },
+      "counter-foot-link": { "role": "neutral", "displayName": "Counter Foot Link", "canonical": "#dfe4ea", "tonalRamp": ["#262b31", "#434a52", "#626a74", "#838c97", "#a4acb6", "#c3c9d1", "#dfe4ea", "#f3f5f7"] },
+      "amber": { "role": "primary", "displayName": "Signal Amber", "canonical": "#f5a623", "tonalRamp": ["#3d2800", "#6b4600", "#9a6500", "#c88400", "#f5a623", "#f8bb55", "#fbd08a", "#fde9c6"] },
+      "amber-hover": { "role": "primary", "displayName": "Signal Amber Hover", "canonical": "#ffb94a", "tonalRamp": ["#3d2a08", "#6b4a10", "#9a6a18", "#cc8f2a", "#ffb94a", "#ffc96f", "#ffdb9c", "#ffeed0"] },
+      "warm-white": { "role": "neutral", "displayName": "Warm White", "canonical": "#fbf7ef", "tonalRamp": ["#2b281f", "#4f4a3b", "#746d58", "#999079", "#bdb49b", "#dcd4be", "#eee9db", "#fbf7ef"] },
+      "paper": { "role": "neutral", "displayName": "Tinted Paper (recto)", "canonical": "color-mix(in oklab, var(--tint) 11%, #fbf7ef)", "tonalRamp": ["#2c251c", "#514536", "#766551", "#9b866e", "#bfa88e", "#dec9b0", "#f0e0cc", "#f8e9d8"] },
+      "paper-verso": { "role": "neutral", "displayName": "Tinted Paper (verso)", "canonical": "color-mix(in oklab, var(--tint2) 7%, #fbf7ef)", "tonalRamp": ["#272a22", "#484d3f", "#6b715e", "#8f957f", "#b3b9a3", "#d3d8c4", "#e7ebdb", "#f3f5ea"] },
+      "field": { "role": "neutral", "displayName": "Engraved Field", "canonical": "color-mix(in oklab, var(--tint) 5%, #fff)", "tonalRamp": ["#2a2724", "#4e4942", "#746d63", "#999085", "#bdb4a8", "#ddd6cc", "#f0ebe4", "#fdf8f3"] },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "color-mix(in oklab, var(--tint) 55%, rgba(26,34,48,.2))", "tonalRamp": ["#3a2a1e", "#5e4733", "#83664b", "#a68565", "#c2a287", "#d9c1a8", "#e8d6c4", "#f3e8dc"] },
+      "tint-eur": { "role": "tertiary", "displayName": "Euro Orange", "canonical": "#e07a2f", "tonalRamp": ["#3a1c05", "#66320b", "#924a12", "#bb6220", "#e07a2f", "#e9995c", "#f1b98d", "#f9dcc3"] },
+      "tint-usd": { "role": "tertiary", "displayName": "Dollar Green", "canonical": "#3f7a4e", "tonalRamp": ["#0e1f13", "#1c3a25", "#2b5636", "#3f7a4e", "#5f9a6d", "#86b892", "#b1d3ba", "#dceee1"] },
+      "tint-gbp": { "role": "tertiary", "displayName": "Sterling Purple", "canonical": "#6e4b8f", "tonalRamp": ["#1c1226", "#352344", "#503666", "#6e4b8f", "#8c6cab", "#ab91c4", "#cbb8db", "#e9e0f0"] },
+      "tint-jpy": { "role": "tertiary", "displayName": "Yen Blue", "canonical": "#4a6fa5", "tonalRamp": ["#111a28", "#223349", "#354e75", "#4a6fa5", "#6c8cba", "#92aacd", "#b9c9e0", "#e0e8f2"] },
+      "tint-thb": { "role": "tertiary", "displayName": "Baht Red", "canonical": "#b83a3a", "tonalRamp": ["#2f0e0e", "#561a1a", "#852828", "#b83a3a", "#cb5f5f", "#db8888", "#eab3b3", "#f7dddd"] },
+      "tint-btc": { "role": "tertiary", "displayName": "Bitcoin Orange", "canonical": "#e0862f", "tonalRamp": ["#3a2005", "#66390b", "#925413", "#bb6e21", "#e0862f", "#e9a25c", "#f1be8d", "#f9dfc3"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display numeral", "purpose": "The rate on every note (.num); 5rem on a 390px phone, 6rem on desktop." },
+      "display-long": { "displayName": "Display numeral, long", "purpose": ".num.long for rates of 7-9 characters so they stay on one line." },
+      "display-xlong": { "displayName": "Display numeral, extra long", "purpose": ".num.xlong for rates of 10+ characters (IDR, VND, crypto)." },
+      "headline": { "displayName": "Masthead title", "purpose": "The note's h1 in the masthead, centred between the portraits." },
+      "title": { "displayName": "Section title", "purpose": "h2 for chart, tables, FAQ, related rates, app box." },
+      "unit": { "displayName": "Unit line", "purpose": "\"1 EUR =\" above the numeral; the = is amber." },
+      "field-numeral": { "displayName": "Field numeral", "purpose": "Converter input and output values." },
+      "body": { "displayName": "Body", "purpose": "Prose, travel tips, FAQ answers." },
+      "body-small": { "displayName": "Body small", "purpose": "Secondary lines in rows, legend, footer." },
+      "label": { "displayName": "Small-caps label", "purpose": ".cap captions under portraits, above fields, table headers." },
+      "serial": { "displayName": "Serial line", "purpose": "No. <pair> and Printed <timestamp> at the foot of the first viewport." },
+      "microprint": { "displayName": "Microprint", "purpose": "Decorative security strip at the recto's foot; aria-hidden." }
+    },
+    "shadows": [
+      { "name": "note-on-counter", "value": "0 30px 50px -28px rgba(0,0,0,.75), 0 6px 14px -8px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.55)", "purpose": "The note lifted off the counter; the only large shadow." },
+      { "name": "app-icon", "value": "0 6px 14px -6px rgba(0,0,0,.5)", "purpose": "The app icon placed on the note." },
+      { "name": "engraved-field", "value": "inset 0 1px 2px rgba(0,0,0,.08)", "purpose": "Recessed converter fields." },
+      { "name": "portrait-ring", "value": "0 0 0 1px var(--line), 0 0 0 4px var(--paper), 0 0 0 5px var(--line)", "purpose": "Concentric hairline frame around the flag portrait." },
+      { "name": "flag-separator", "value": "0 0 0 2px var(--paper)", "purpose": "Paper ring so overlapping flags separate in home minis." }
+    ],
+    "motion": [
+      { "name": "print", "value": "print .7s cubic-bezier(.19,1,.22,1) both; @keyframes print { from { transform: translateY(8px) } to { transform: none } }", "purpose": "Single entrance on .num; removed under prefers-reduced-motion. The only animation in the system." }
+    ],
+    "breakpoints": [
+      { "name": "phone", "value": "600px" }
+    ],
+    "ornament": [
+      { "name": "crop-marks", "value": "eight linear-gradient(var(--ink-45),var(--ink-45)) strokes of 16px x 1px / 1px x 16px placed 3px in from each corner of .note", "purpose": "Registration marks at the note corners." },
+      { "name": "frame", "value": ".note::before { inset: 9px; border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; border-radius: 2px }", "purpose": "Double hairline frame; content never touches it." },
+      { "name": "guilloche", "value": ".note::after { background: var(--ink); opacity: .14 (verso .09); mask: rosette.svg x4 at corners (180px, bled -40px) + border.svg repeat-x at 13px from top and bottom (180x18px) }", "purpose": "Rosettes and border band in ink at low contrast; SVGs generated by build.mjs." }
+    ],
+    "rasters": [
+      { "path": "assets/flags/*.png", "provenance": "Copied from the iCurrency app repo src/assets/flags/ (144x144 round flags, RGBA); crypto icons are the app's CoinGecko copies resized to 144px, except BTC.png (270x268, unresized)." },
+      { "path": "assets/badges/google-play.png", "provenance": "Official Google Play badge, 646x250, unmodified." },
+      { "path": "assets/badges/app-store.svg", "provenance": "Official Apple App Store badge, unmodified." },
+      { "path": "assets/icon-256.png, assets/icon-64.png", "provenance": "iCurrency app icon from the app repo (icon-256 is a 512x512 PNG)." },
+      { "path": "assets/rosette.svg, assets/border.svg", "provenance": "Generated at build time by rosetteSvg() and borderSvg() in src/build.mjs." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Get the app (bar pill)",
+      "kind": "button",
+      "refersTo": "button-get-app",
+      "description": "The single amber control, in the counter bar; survives the mobile collapse.",
+      "html": "<div class=\"ds-bar\"><a class=\"ds-wordmark\" href=\"#\"><span class=\"ds-wordmark-icon\"></span>iCurrency</a><nav class=\"ds-nav\"><a href=\"#\">Rates</a><a href=\"#\">Currencies</a><a href=\"#\">Travel money</a><a class=\"ds-get\" href=\"#\">Get the app</a></nav></div>",
+      "css": ".ds-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;background:#1d2731;color:#f3f0e9;font-family:Figtree,system-ui,sans-serif}.ds-wordmark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#f3f0e9;font-family:Gabarito,Figtree,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.01em}.ds-wordmark-icon{width:28px;height:28px;border-radius:7px;background:#f5a623}.ds-nav{display:flex;gap:18px;align-items:center}.ds-nav a{color:#cfd6df;text-decoration:none;font-size:15px;font-weight:500}.ds-nav a:not(.ds-get):hover{color:#fff}.ds-get{color:#1a2230!important;background:#f5a623;padding:7px 12px;border-radius:999px;font-weight:600}.ds-get:hover{background:#ffb94a}.ds-get:focus-visible{outline:2px solid #f5a623;outline-offset:3px;border-radius:999px}"
+    },
+    {
+      "name": "Open rate (ink pill)",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Submit control of the home converter; ink on white, centred under the panel.",
+      "html": "<button class=\"ds-go\" type=\"button\">Open rate</button>",
+      "css": ".ds-go{background:#1a2230;color:#fff;border:0;border-radius:999px;padding:11px 20px;font:600 16px Figtree,system-ui,sans-serif;cursor:pointer}.ds-go:focus-visible{outline:2px solid #f5a623;outline-offset:3px}"
+    },
+    {
+      "name": "Converter panel",
+      "kind": "input",
+      "refersTo": "field-amount",
+      "description": "Amount field, amber arrow, engraved output; labels in small caps.",
+      "html": "<form class=\"ds-panel\" style=\"--tint:#e07a2f\"><label><span class=\"ds-cap\">Euro · EUR</span><input class=\"ds-field\" type=\"text\" inputmode=\"decimal\" value=\"100\"></label><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path d=\"M3 12h16M13 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><label><span class=\"ds-cap\">Thai Baht · THB</span><output class=\"ds-field\">3,627.78</output></label></form>",
+      "css": ".ds-panel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:end;max-width:560px;margin:0 auto;padding:16px;background:color-mix(in oklab,var(--tint) 11%,#fbf7ef);color:#1a2230;font-family:Figtree,system-ui,sans-serif}.ds-panel label{display:grid;gap:6px}.ds-cap{font-variant-caps:all-small-caps;letter-spacing:.14em;font-weight:600;font-size:12px;color:rgba(26,34,48,.72)}.ds-field{width:100%;display:block;font:700 24px/1.2 Gabarito,sans-serif;font-variant-numeric:tabular-nums;padding:12px 14px;border:1px solid color-mix(in oklab,var(--tint) 55%,rgba(26,34,48,.2));border-radius:6px;background:color-mix(in oklab,var(--tint) 5%,#fff);color:#1a2230;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}.ds-field:focus-visible{outline:2px solid #f5a623;outline-offset:3px}.ds-arrow{color:#f5a623;align-self:center;margin-bottom:6px}"
+    },
+    {
+      "name": "The Note (recto)",
+      "kind": "card",
+      "refersTo": "note-recto",
+      "description": "Tinted paper on the counter with crop marks, double hairline frame and the note shadow (guilloché mask omitted: it needs the build's SVGs).",
+      "html": "<div class=\"ds-counter\"><article class=\"ds-note\" style=\"--tint:#e07a2f\"><div class=\"ds-masthead\"><span class=\"ds-portrait\"><span class=\"ds-flag\" style=\"background:#1e3a8a\"></span></span><h1>Euro to Thai Baht</h1><span class=\"ds-portrait\"><span class=\"ds-flag\" style=\"background:#b83a3a\"></span></span></div><div class=\"ds-denom\"><div class=\"ds-unit\">1 EUR<span class=\"ds-eq\">=</span></div><div class=\"ds-big\"><span class=\"ds-num\">36.28</span><span class=\"ds-code\">THB</span></div><div class=\"ds-inv\">1 THB = 0.0276 EUR <span class=\"ds-mark\"><svg viewBox=\"0 0 10 10\" width=\"10\" height=\"10\" aria-hidden=\"true\"><path d=\"M5 9 1 1h8z\"/></svg>down 1.76% over 30 days</span></div></div><p class=\"ds-serial\"><span>No. EUR-THB</span><span>Printed Tue, 29 Dec 2026 08:00 UTC</span></p></article></div>",
+      "css": ".ds-counter{background:#1d2731;padding:24px}.ds-note{--ink:#1a2230;--ink-45:rgba(26,34,48,.45);--line:color-mix(in oklab,var(--tint) 55%,rgba(26,34,48,.2));--paper:color-mix(in oklab,var(--tint) 11%,#fbf7ef);position:relative;color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;background:linear-gradient(var(--ink-45),var(--ink-45)) 0 3px/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 3px 0/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 100% 3px/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) calc(100% - 3px) 0/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 0 calc(100% - 3px)/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 3px 100%/1px 16px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) 100% calc(100% - 3px)/16px 1px no-repeat,linear-gradient(var(--ink-45),var(--ink-45)) calc(100% - 3px) 100%/1px 16px no-repeat,var(--paper);border-radius:4px;padding:clamp(22px,4vw,40px) clamp(18px,4vw,44px);box-shadow:0 30px 50px -28px rgba(0,0,0,.75),0 6px 14px -8px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}.ds-note::before{content:\"\";position:absolute;inset:9px;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;pointer-events:none;border-radius:2px}.ds-masthead{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}.ds-masthead h1{text-align:center;font-family:Gabarito,Figtree,sans-serif;font-size:clamp(20px,3.6vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.1;margin:0}.ds-portrait{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 0 0 4px var(--paper),0 0 0 5px var(--line)}.ds-flag{width:54px;height:54px;border-radius:50%}.ds-denom{text-align:center;margin:8px 0 22px}.ds-unit{font-family:Gabarito,sans-serif;font-weight:700;font-size:clamp(18px,3vw,22px);color:rgba(26,34,48,.72)}.ds-eq{margin-left:10px;color:#f5a623}.ds-big{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}.ds-num{font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(5rem,15vw,6rem);letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;animation:ds-print .7s cubic-bezier(.19,1,.22,1) both}@keyframes ds-print{from{transform:translateY(8px)}to{transform:none}}@media(prefers-reduced-motion:reduce){.ds-num{animation:none}}.ds-code{font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(1.1rem,3vw,1.5rem);color:rgba(26,34,48,.72)}.ds-inv{margin-top:8px;color:rgba(26,34,48,.72);font-variant-numeric:tabular-nums}.ds-mark{display:inline-flex;align-items:center;gap:6px;margin-left:10px;font-weight:600;color:var(--ink)}.ds-mark svg{fill:currentColor}.ds-serial{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 0;font-family:Gabarito,sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;font-variant-caps:all-small-caps;color:rgba(26,34,48,.72);font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Ruled rate row",
+      "kind": "custom",
+      "refersTo": "note-recto",
+      "description": "Link row with a round flag, pair code, name and tabular rate; hairline below, no card.",
+      "html": "<div class=\"ds-grid\" style=\"--tint:#e07a2f\"><a href=\"#\"><span class=\"ds-rowflag\" style=\"background:#b22234\"></span><b>EUR → USD</b><span>United States Dollar</span><i>1.07</i></a><a href=\"#\"><span class=\"ds-rowflag\" style=\"background:#012169\"></span><b>EUR → GBP</b><span>British Pound Sterling</span><i>0.8348</i></a></div>",
+      "css": ".ds-grid{display:grid;grid-template-columns:1fr;background:color-mix(in oklab,var(--tint) 11%,#fbf7ef);color:#1a2230;padding:0 16px;font-family:Figtree,system-ui,sans-serif;font-size:17px}.ds-grid a{display:grid;grid-template-columns:26px minmax(92px,auto) 1fr auto;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:9px 0;border-bottom:1px solid color-mix(in oklab,var(--tint) 55%,rgba(26,34,48,.2))}.ds-rowflag{display:block;width:26px;height:26px;border-radius:50%}.ds-grid b{font-family:Gabarito,sans-serif;font-weight:700;white-space:nowrap}.ds-grid span:not(.ds-rowflag){font-size:14px;color:rgba(26,34,48,.72);line-height:1.25}.ds-grid i{font-style:normal;font-family:Gabarito,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.ds-grid a:hover b{text-decoration:underline;text-underline-offset:3px}.ds-grid a:focus-visible{outline:2px solid #f5a623;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "App box",
+      "kind": "card",
+      "refersTo": "appbox",
+      "description": "Dashed-hairline aside on amber at 10% with the app icon and store badges; one per page, after the tables.",
+      "html": "<aside class=\"ds-appbox\" style=\"--tint:#e07a2f\"><span class=\"ds-appicon\"></span><div><h2>Going to Thailand? Take this rate with you.</h2><p>iCurrency keeps these rates offline, photographs the exchange booth board and grades every line against the live rate.</p><div class=\"ds-badges\"><span class=\"ds-badge\">Google Play</span><span class=\"ds-badge\">App Store</span></div></div></aside>",
+      "css": ".ds-appbox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:18px;border:1px dashed color-mix(in oklab,var(--tint) 55%,rgba(26,34,48,.2));border-radius:8px;background:color-mix(in oklab,#f5a623 10%,color-mix(in oklab,var(--tint) 11%,#fbf7ef));color:#1a2230;font-family:Figtree,system-ui,sans-serif}.ds-appicon{display:block;width:72px;height:72px;border-radius:16px;background:#1d2731;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.ds-appbox h2{margin:0 0 4px;font-family:Gabarito,sans-serif;font-size:19px;font-weight:800;line-height:1.1;letter-spacing:-.01em}.ds-appbox p{margin:0 0 12px;font-size:15px;line-height:1.55;color:rgba(26,34,48,.72)}.ds-badges{display:flex;gap:10px;flex-wrap:wrap}.ds-badge{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:7px;background:#000;color:#fff;font-size:14px;font-weight:600}"
+    },
+    {
+      "name": "Chart",
+      "kind": "custom",
+      "refersTo": "note-recto",
+      "description": "90-day line in ink with a single hairline axis and one amber live point; dates at the ends.",
+      "html": "<div class=\"ds-hist\" style=\"--tint:#e07a2f\"><h2>Last 90 days</h2><svg class=\"ds-chart\" viewBox=\"0 0 640 190\" role=\"img\" aria-label=\"90-day chart\"><line x1=\"8\" y1=\"180\" x2=\"632\" y2=\"180\" class=\"ds-axis\"/><path d=\"M8 20L80 40L160 30L240 70L320 60L400 110L480 100L560 150L632 170\" class=\"ds-line\"/><circle cx=\"632\" cy=\"170\" r=\"4.5\" class=\"ds-dot\"/></svg><div class=\"ds-dates\"><span>30 Sept</span><span>28 Dec</span></div><p class=\"ds-legend\">Low 36.22 · High 38.07 · Today 36.28</p></div>",
+      "css": ".ds-hist{background:color-mix(in oklab,var(--tint) 11%,#fbf7ef);color:#1a2230;padding:16px;font-family:Figtree,system-ui,sans-serif}.ds-hist h2{font-family:Gabarito,sans-serif;font-size:clamp(18px,2.6vw,21px);font-weight:800;margin:0 0 10px;line-height:1.1}.ds-chart{width:100%;height:auto;display:block}.ds-line{fill:none;stroke:#1a2230;stroke-width:1.6;stroke-linejoin:round;vector-effect:non-scaling-stroke}.ds-axis{stroke:color-mix(in oklab,var(--tint) 55%,rgba(26,34,48,.2));vector-effect:non-scaling-stroke}.ds-dot{fill:#f5a623;stroke:color-mix(in oklab,var(--tint) 11%,#fbf7ef);stroke-width:2}.ds-dates{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:rgba(26,34,48,.72);margin-top:4px}.ds-legend{margin:6px 0 0;color:rgba(26,34,48,.72);font-size:14px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Microprint",
+      "kind": "custom",
+      "refersTo": "note-recto",
+      "description": "Decorative 9.5px small-caps security strip at the recto's foot; aria-hidden, single line.",
+      "html": "<p class=\"ds-micro\" aria-hidden=\"true\">Mid-market reference rate · for information only · booths, banks and cards apply their own spread · iCurrency by Katana Tech · icurrency.app</p>",
+      "css": ".ds-micro{font-family:Figtree,system-ui,sans-serif;font-size:9.5px;letter-spacing:.2em;font-variant-caps:all-small-caps;color:rgba(26,34,48,.45);text-align:center;margin:0;white-space:nowrap;overflow:hidden;background:#f8e9d8;padding:12px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Banknote",
+    "overview": "Every page is a printed note for one currency pair, laid on the dark navy counter of an exchange booth. The paper is never neutral: it takes a light tint of the base currency's most common note colour over warm white, so EUR pages read faintly orange, USD faintly green, THB faintly red. Security-printing furniture gives the page its trust: crop marks at the corners, a double hairline frame inset from the edge, guilloché rosettes in the corners and a woven border band at top and bottom, all drawn in ink at low opacity so they are felt rather than read. The rate itself is the matter of the page, set in Gabarito ExtraBold at display scale with tabular figures and tight tracking, the way a denomination is engraved rather than displayed.\n\nDensity is editorial, not dashboard: one column, a 780px sheet, generous note padding, and ruled rows (hairlines, never cards) for tables and lists. Prose is Figtree at 17px; labels are small-caps with wide tracking, as on printed forms. The one signal colour is the brand amber, and it appears in exactly three roles: the \"Get the app\" pill on the counter, the equals sign and converter arrow, and the live point on the chart. Change over time is a drawn mark (a small filled triangle plus the words \"up\"/\"down\"), never a green or red fill. The site is code-led: all ornament is generated SVG used as a CSS mask, so it inherits the ink colour and the tint of the page.",
+    "keyCharacteristics": [
+      "Tinted paper per base currency (11% tint on the recto, 7% of the target tint on the verso) over a flat navy counter.",
+      "Registration furniture: crop marks, double hairline frame, guilloché corners and border band, serial line, microprint footer.",
+      "Monumental tabular numeral in Gabarito 800; prose in Figtree; small-caps labels with .14em tracking.",
+      "Single-signal discipline: amber for the primary action, the equals/arrow and the live chart point only.",
+      "State as mark, not hue: up/down triangles in ink.",
+      "Ruled rows and hairlines instead of cards; nothing inside the note touches the frame.",
+      "Round flags in engraved concentric \"portrait\" frames stand in for the figures on a banknote."
+    ],
+    "rules": [
+      { "name": "The One Signal Rule", "body": "Amber is the only hue that is not ink or paper. It marks the primary action, the equals/arrow, and the live point; it never fills a chart, a table cell, a badge, or a change indicator.", "section": "colors" },
+      { "name": "The Mark Not Hue Rule", "body": "Direction and change are drawn in ink: a filled triangle (up M5 1 9 9H1z, down M5 9 1 1h8z) and the words \"up/down x% over 30 days\". No green/red anywhere on the paper.", "section": "colors" },
+      { "name": "The Paper Is Never Neutral Rule", "body": "Every note carries its currency's tint at 11% (recto) or 7% (verso). A pure white or grey surface does not exist in this system; even the input field carries 5% tint.", "section": "colors" },
+      { "name": "The Engraved Numeral Rule", "body": "Every number that a traveller compares is Gabarito with tabular figures: the rate, the inverse, the converter, the table cells, the list-row rates, the serial. Figtree never sets a rate.", "section": "typography" },
+      { "name": "The Small-Caps Label Rule", "body": "Labels are real small caps (font-variant-caps: all-small-caps) with .1–.2em tracking, never uppercase transforms, and they only label something that sits directly beneath or beside them (a field, a portrait, a column).", "section": "typography" },
+      { "name": "The One Object Rule", "body": "Only the note (and the app icon placed on it) casts a shadow. Buttons, rows, tables, chips and boxes are flat and separated by hairlines or tint.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do set --tint and --tint2 on <body> for every new page and let paper, field and hairline derive from them; add a currency's note colour to src/tints.mjs rather than hard-coding a colour.",
+      "Do set every rate, amount and date in Gabarito with tabular-nums, and size the main numeral with the num / long / xlong classes by character count.",
+      "Do keep every new block inside a .note and separate rows with 1px --line hairlines at 9px 0.",
+      "Do keep amber to the primary action, the =/arrow, the live point, selection and focus.",
+      "Do draw change as the ink triangle plus words (\"down 1.76% over 30 days\").",
+      "Do use round 144px flag PNGs inside circular frames (portrait ring at 64/54px, 26px in rows, 22px in tables).",
+      "Do stop at one 600px breakpoint and collapse to a single column there."
+    ],
+    "donts": [
+      "Don't introduce a white or grey card, a second accent, or a coloured chart fill; the note and its tint are the only surfaces.",
+      "Don't colour gains green or losses red, or use any hue to carry state.",
+      "Don't add shadows to buttons, rows, boxes or badges; only the note and the app icon are lifted.",
+      "Don't set the rate or the converter values in Figtree, or in proportional figures.",
+      "Don't put the app box or store badges in the first viewport; the number, the direction and the date come first.",
+      "Don't add animations beyond the single print entrance on .num, and never without the reduced-motion guard.",
+      "Don't reach for uppercase transforms for labels; the system's labels are true small caps with tracking."
+    ]
+  }
+}
