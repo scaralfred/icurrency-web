@@ -1,0 +1,13 @@
+{
+  "name": "icurrency-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site generator for icurrency.app",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node src/build.mjs",
+    "build:offline": "node src/build.mjs --offline",
+    "test": "node --test"
+  }
+}

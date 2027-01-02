@@ -2,7 +2,7 @@ name: Rebuild and deploy icurrency.app
 
 on:
   schedule:
-    - cron: "40 6,18 * * *"   # due volte al giorno (UTC): tassi freschi nelle pagine statiche
+    - cron: "40 6,18 * * *"   # twice a day (UTC), so the static pages carry fresh rates
   workflow_dispatch:
   push:
     branches: [main]
@@ -18,8 +18,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Test
+        run: npm test
       - name: Build pages from the live feed
-        run: node src/build.mjs
+        run: npm run build
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:

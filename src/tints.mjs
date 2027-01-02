@@ -1,6 +1,5 @@
-// Il colore della banconota più comune di ogni valuta: la carta della pagina
-// prende una tinta leggera di questo colore. Per le valute non elencate la
-// tinta deriva dal codice (sempre la stessa per lo stesso codice).
+// Main colour of each currency's most common banknote: the page paper takes a light
+// tint of it. Unlisted codes get a stable colour derived from the code itself.
 export const NOTE_TINT = {
   EUR: "#e07a2f", USD: "#3f7a4e", GBP: "#6e4b8f", JPY: "#4a6fa5", THB: "#b83a3a",
   CHF: "#3f6fa0", AUD: "#d1a230", CAD: "#3e8a5a", NZD: "#3a7fb5", CNY: "#b5302e",

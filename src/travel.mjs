@@ -1,6 +1,5 @@
-// Consigli pratici sul contante per paese, scritti a mano: solo cose vere in
-// generale, niente tassi promessi, niente nomi di negozi presentati come
-// "i migliori". Chiave = codice valuta della destinazione.
+// Practical cash notes per destination, keyed by currency code. Written by hand:
+// generally true advice only, no promised rates and no named shops.
 export const DESTINATIONS = {
   THB: { country: "Thailand", demonym: "Thai", cash: "high", tips: [
     "Exchange booths in city centres and shopping malls are usually within 1–2% of the mid-market rate; airport counters and hotel desks are often 3–6% worse.",
@@ -343,13 +342,10 @@ export const DESTINATIONS = {
     "Cards are common; exchange offices in the city centre are competitive, the airport is not.",
   ]},
   BGN: { country: "Bulgaria", demonym: "Bulgarian", cash: "medium", tips: [
-    "Cards in cities; cash in markets and small towns. The lev is pegged to the euro.",
+    "Bulgaria has used the euro since January 2026: bring euros, not leva.",
   ]},
   RSD: { country: "Serbia", demonym: "Serbian", cash: "medium", tips: [
     "Exchange offices (menjačnica) are everywhere with small spreads; cards in cities.",
-  ]},
-  HRK: { country: "Croatia", demonym: "Croatian", cash: "low", tips: [
-    "Croatia uses the euro since 2023; kuna are no longer accepted.",
   ]},
   ALL: { country: "Albania", demonym: "Albanian", cash: "high", tips: [
     "Cash for most spending; exchange at banks or licensed bureaux, euros widely accepted along the coast.",
@@ -362,6 +358,7 @@ export const DESTINATIONS = {
   ]},
 };
 
-export function destinationFor(code) {
-  return DESTINATIONS[code] || null;
+/** [code, destination] entries limited to currencies that have a page. */
+export function destinationsIn(codes) {
+  return Object.entries(DESTINATIONS).filter(([code]) => codes.includes(code));
 }
